@@ -1,0 +1,161 @@
+"app.name" = "VikuTask";
+"menubar.tooltip" = "VikuTask — Быстрое добавление и задачи на сегодня";
+"command.new_task" = "Новая задача";
+"command.new_project" = "Новый проект";
+"command.refresh" = "Обновить";
+"command.search" = "Поиск задач";
+
+"language.system" = "Системный";
+"language.russian" = "Русский";
+"language.english" = "English";
+
+"smart.today" = "Сегодня";
+"smart.overdue" = "Просроченные";
+"smart.upcoming" = "Предстоящие";
+"smart.all" = "Все задачи";
+"smart.favorites" = "Избранное";
+
+"sidebar.smart" = "Умные списки";
+"sidebar.favorites" = "Избранные проекты";
+"sidebar.projects" = "Проекты";
+"sidebar.filters" = "Сохранённые фильтры";
+"sidebar.new_project" = "Новый проект";
+"sidebar.syncing" = "Синхронизация...";
+"sidebar.last_synced" = "Обновлено %@";
+"sidebar.never_synced" = "Ещё не синхронизировано";
+
+"project.add_subproject" = "Добавить подпроект";
+"project.edit" = "Редактировать проект";
+"project.archive" = "Архивировать проект";
+"project.delete" = "Удалить проект";
+"project.delete_confirm_title" = "Удалить проект?";
+"project.delete_confirm_message" = "Все задачи внутри этого проекта также будут удалены на сервере.";
+"project.sheet_create" = "Новый проект";
+"project.sheet_edit" = "Редактировать проект";
+"project.title_placeholder" = "Название проекта";
+"project.parent" = "Родительский проект";
+"project.no_parent" = "Нет (верхний уровень)";
+"project.color" = "Цвет";
+"project.description" = "Описание";
+"project.favorite" = "Избранный";
+
+"tasks.quick_add_placeholder" = "Новая задача (нажмите Return)...";
+"tasks.search_placeholder" = "Поиск по задачам, описанию, меткам...";
+"tasks.show_completed" = "Показывать выполненные";
+"tasks.empty_title" = "Задач нет";
+"tasks.empty_subtitle" = "Добавьте задачу сверху или выберите другой раздел слева.";
+"tasks.select_prompt" = "Выберите задачу для просмотра и редактирования.";
+"tasks.move_to_project" = "Перенести в проект";
+"tasks.mark_done" = "Отметить выполненной";
+"tasks.mark_undone" = "Вернуть в работу";
+"tasks.delete" = "Удалить задачу";
+"tasks.delete_confirm_title" = "Удалить задачу?";
+"tasks.delete_confirm_message" = "Это действие нельзя отменить.";
+
+"sort.label" = "Сортировка";
+"sort.smart" = "Умная";
+"sort.due_date" = "По дедлайну";
+"sort.priority" = "По приоритету";
+"sort.title" = "По названию";
+"sort.updated" = "По обновлению";
+
+"priority.none" = "Нет";
+"priority.low" = "Низкий";
+"priority.medium" = "Средний";
+"priority.high" = "Высокий";
+"priority.urgent" = "Срочно";
+"priority.critical" = "Критично";
+
+"due.today" = "Сегодня";
+"due.tomorrow" = "Завтра";
+"due.none" = "Без срока";
+"due.clear" = "Очистить";
+"due.set" = "Задать дедлайн";
+
+"inspector.project" = "Проект";
+"inspector.due_date" = "Дедлайн";
+"inspector.priority" = "Приоритет";
+"inspector.labels" = "Метки";
+"inspector.add_label" = "Добавить метку";
+"inspector.new_label" = "Создать метку";
+"inspector.label_name" = "Название метки";
+"inspector.reminders" = "Напоминания";
+"inspector.add_reminder" = "Добавить напоминание";
+"inspector.subtasks" = "Подзадачи";
+"inspector.add_subtask_placeholder" = "Добавить подзадачу (Return)...";
+"inspector.relations" = "Связи";
+"inspector.link_task" = "Связать задачу";
+"inspector.link_search" = "Поиск задачи для связи...";
+"inspector.relation_kind" = "Тип связи";
+"inspector.description" = "Описание";
+"inspector.edit" = "Редактировать";
+"inspector.preview" = "Предпросмотр";
+"inspector.save_description" = "Сохранить описание";
+"inspector.no_description" = "Описание не задано.";
+
+"relation.subtask" = "Подзадача";
+"relation.parenttask" = "Родительская";
+"relation.blocking" = "Блокирует";
+"relation.blocked" = "Заблокирована";
+"relation.related" = "Связана";
+"relation.duplicates" = "Дублирует";
+"relation.duplicateof" = "Дубликат для";
+
+"menubar.quick_add_placeholder" = "Быстрая задача...";
+"menubar.add_button" = "Добавить";
+"menubar.empty_title" = "На сегодня всё выполнено!";
+"menubar.open_main" = "Открыть VikuTask";
+"menubar.settings" = "Настройки";
+"menubar.quit" = "Выход";
+
+"onboarding.title" = "Подключение к Vikunja";
+"onboarding.subtitle" = "Укажите адрес вашего сервера и API-токен из настроек аккаунта Vikunja.";
+"onboarding.server_url" = "URL сервера";
+"onboarding.api_token" = "API-токен";
+"onboarding.token_hint" = "Токен создаётся в веб-интерфейсе Vikunja: Настройки -> API-токены.";
+"onboarding.connect_button" = "Подключиться";
+"onboarding.testing" = "Проверка подключения...";
+
+"settings.tab_connection" = "Подключение";
+"settings.tab_general" = "Основные";
+"settings.tab_appearance" = "Внешний вид";
+"settings.tab_shortcut" = "Шорткат";
+"settings.connected_as" = "Подключено как %@";
+"settings.server_version" = "Версия сервера: %@";
+"settings.update_connection" = "Сохранить и проверить";
+"settings.disconnect" = "Отключиться и выйти";
+"settings.language" = "Язык интерфейса";
+"settings.polling_interval" = "Фоновая синхронизация";
+"settings.polling_seconds" = "Каждые %d сек";
+"settings.default_project" = "Проект по умолчанию";
+"settings.notifications" = "Локальные уведомления о напоминаниях";
+"settings.test_notification" = "Тестовое уведомление";
+"settings.test_notification_body" = "Уведомления VikuTask работают исправно!";
+"settings.test_notification_sent" = "Отправлено (баннер появится через 1 сек)";
+"settings.test_notification_denied" = "Уведомления запрещены в Системных настройках macOS";
+"settings.menubar_count" = "Показывать счётчик задач в Menu Bar";
+"settings.dock_when_closed" = "Оставлять иконку в Dock при закрытии окна";
+"settings.launch_at_login" = "Запускать при входе в систему";
+"settings.clear_cache" = "Очистить локальный кэш";
+"settings.font_section" = "Размер шрифта";
+"settings.font_task_list" = "Список задач";
+"settings.font_project_list" = "Список проектов";
+"settings.font_smart_list" = "Умные списки";
+"settings.font_default_suffix" = "По умолчанию";
+"settings.font_reset" = "Сбросить размеры шрифта";
+"settings.hotkey_title" = "Глобальный шорткат быстрого добавления";
+"settings.hotkey_description" = "Нажмите эту комбинацию в любом приложении, чтобы открыть поповер Menu Bar с фокусом на ввод задачи.";
+"settings.hotkey_record" = "Нажмите и введите клавиши...";
+"settings.hotkey_recording" = "Введите новую комбинацию...";
+"settings.hotkey_reset" = "Сбросить по умолчанию";
+
+"common.cancel" = "Отмена";
+"common.save" = "Сохранить";
+"common.create" = "Создать";
+"common.delete" = "Удалить";
+"common.add" = "Добавить";
+"common.dismiss" = "Скрыть";
+
+"error.invalid_url" = "Введите корректный адрес сервера (http:// или https://).";
+"error.empty_token" = "Введите API-токен Vikunja.";
+"error.no_project" = "Сначала создайте или выберите проект.";

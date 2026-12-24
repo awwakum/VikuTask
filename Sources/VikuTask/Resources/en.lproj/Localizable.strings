@@ -1,0 +1,161 @@
+"app.name" = "VikuTask";
+"menubar.tooltip" = "VikuTask — Quick Add & Today Tasks";
+"command.new_task" = "New Task";
+"command.new_project" = "New Project";
+"command.refresh" = "Refresh";
+"command.search" = "Search Tasks";
+
+"language.system" = "System";
+"language.russian" = "Русский";
+"language.english" = "English";
+
+"smart.today" = "Today";
+"smart.overdue" = "Overdue";
+"smart.upcoming" = "Upcoming";
+"smart.all" = "All Tasks";
+"smart.favorites" = "Favorites";
+
+"sidebar.smart" = "Smart Lists";
+"sidebar.favorites" = "Favorite Projects";
+"sidebar.projects" = "Projects";
+"sidebar.filters" = "Saved Filters";
+"sidebar.new_project" = "New Project";
+"sidebar.syncing" = "Syncing...";
+"sidebar.last_synced" = "Synced %@";
+"sidebar.never_synced" = "Not synced yet";
+
+"project.add_subproject" = "Add Subproject";
+"project.edit" = "Edit Project";
+"project.archive" = "Archive Project";
+"project.delete" = "Delete Project";
+"project.delete_confirm_title" = "Delete Project?";
+"project.delete_confirm_message" = "Tasks inside this project will also be deleted on the server.";
+"project.sheet_create" = "New Project";
+"project.sheet_edit" = "Edit Project";
+"project.title_placeholder" = "Project name";
+"project.parent" = "Parent Project";
+"project.no_parent" = "None (Top Level)";
+"project.color" = "Color";
+"project.description" = "Description";
+"project.favorite" = "Favorite";
+
+"tasks.quick_add_placeholder" = "New task (press Return to add)...";
+"tasks.search_placeholder" = "Search tasks, descriptions, labels...";
+"tasks.show_completed" = "Show Completed";
+"tasks.empty_title" = "No Tasks";
+"tasks.empty_subtitle" = "Add a task above or choose another view in the sidebar.";
+"tasks.select_prompt" = "Select a task to view or edit details.";
+"tasks.move_to_project" = "Move to Project";
+"tasks.mark_done" = "Mark as Done";
+"tasks.mark_undone" = "Mark as Undone";
+"tasks.delete" = "Delete Task";
+"tasks.delete_confirm_title" = "Delete Task?";
+"tasks.delete_confirm_message" = "This action cannot be undone.";
+
+"sort.label" = "Sort";
+"sort.smart" = "Smart";
+"sort.due_date" = "Due Date";
+"sort.priority" = "Priority";
+"sort.title" = "Title";
+"sort.updated" = "Updated";
+
+"priority.none" = "None";
+"priority.low" = "Low";
+"priority.medium" = "Medium";
+"priority.high" = "High";
+"priority.urgent" = "Urgent";
+"priority.critical" = "Do Now";
+
+"due.today" = "Today";
+"due.tomorrow" = "Tomorrow";
+"due.none" = "No Due Date";
+"due.clear" = "Clear";
+"due.set" = "Set Due Date";
+
+"inspector.project" = "Project";
+"inspector.due_date" = "Due Date";
+"inspector.priority" = "Priority";
+"inspector.labels" = "Labels";
+"inspector.add_label" = "Add Label";
+"inspector.new_label" = "Create New Label";
+"inspector.label_name" = "Label name";
+"inspector.reminders" = "Reminders";
+"inspector.add_reminder" = "Add Reminder";
+"inspector.subtasks" = "Subtasks";
+"inspector.add_subtask_placeholder" = "Add subtask (Return)...";
+"inspector.relations" = "Relations";
+"inspector.link_task" = "Link Task";
+"inspector.link_search" = "Search task to link...";
+"inspector.relation_kind" = "Relation";
+"inspector.description" = "Description";
+"inspector.edit" = "Edit";
+"inspector.preview" = "Preview";
+"inspector.save_description" = "Save Description";
+"inspector.no_description" = "No description yet.";
+
+"relation.subtask" = "Subtask";
+"relation.parenttask" = "Parent Task";
+"relation.blocking" = "Blocking";
+"relation.blocked" = "Blocked By";
+"relation.related" = "Related";
+"relation.duplicates" = "Duplicates";
+"relation.duplicateof" = "Duplicate Of";
+
+"menubar.quick_add_placeholder" = "Quick add task...";
+"menubar.add_button" = "Add";
+"menubar.empty_title" = "All caught up for today!";
+"menubar.open_main" = "Open VikuTask";
+"menubar.settings" = "Settings";
+"menubar.quit" = "Quit";
+
+"onboarding.title" = "Connect to Vikunja";
+"onboarding.subtitle" = "Enter your home server URL and an API token generated in Vikunja settings.";
+"onboarding.server_url" = "Server URL";
+"onboarding.api_token" = "API Token";
+"onboarding.token_hint" = "Create a token in Vikunja Web UI -> Settings -> API Tokens.";
+"onboarding.connect_button" = "Connect";
+"onboarding.testing" = "Testing connection...";
+
+"settings.tab_connection" = "Connection";
+"settings.tab_general" = "General";
+"settings.tab_appearance" = "Appearance";
+"settings.tab_shortcut" = "Shortcut";
+"settings.connected_as" = "Connected as %@";
+"settings.server_version" = "Server version: %@";
+"settings.update_connection" = "Save & Test Connection";
+"settings.disconnect" = "Disconnect & Sign Out";
+"settings.language" = "Language";
+"settings.polling_interval" = "Background Sync";
+"settings.polling_seconds" = "Every %d sec";
+"settings.default_project" = "Default Project";
+"settings.notifications" = "Local Reminder Notifications";
+"settings.test_notification" = "Test Notification";
+"settings.test_notification_body" = "VikuTask notifications are working!";
+"settings.test_notification_sent" = "Sent (banner appears in 1 sec)";
+"settings.test_notification_denied" = "Notifications disabled in macOS System Settings";
+"settings.menubar_count" = "Show Task Count in Menu Bar";
+"settings.dock_when_closed" = "Keep Dock Icon When Main Window Closed";
+"settings.launch_at_login" = "Launch at Login";
+"settings.clear_cache" = "Clear Local Cache";
+"settings.font_section" = "Font Size";
+"settings.font_task_list" = "Task List";
+"settings.font_project_list" = "Projects List";
+"settings.font_smart_list" = "Smart Lists";
+"settings.font_default_suffix" = "Default";
+"settings.font_reset" = "Reset Font Sizes";
+"settings.hotkey_title" = "Global Quick-Add Shortcut";
+"settings.hotkey_description" = "Press this shortcut anywhere on macOS to open the Menu Bar popover and focus quick entry.";
+"settings.hotkey_record" = "Click & Press Keys...";
+"settings.hotkey_recording" = "Press desired shortcut...";
+"settings.hotkey_reset" = "Reset to Default";
+
+"common.cancel" = "Cancel";
+"common.save" = "Save";
+"common.create" = "Create";
+"common.delete" = "Delete";
+"common.add" = "Add";
+"common.dismiss" = "Dismiss";
+
+"error.invalid_url" = "Please enter a valid http:// or https:// server URL.";
+"error.empty_token" = "Please enter your Vikunja API token.";
+"error.no_project" = "Please create or select a project first.";
