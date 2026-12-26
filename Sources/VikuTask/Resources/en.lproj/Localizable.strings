@@ -48,6 +48,9 @@
 "tasks.move_to_project" = "Move to Project";
 "tasks.mark_done" = "Mark as Done";
 "tasks.mark_undone" = "Mark as Undone";
+"tasks.rename" = "Rename Task";
+"tasks.rename_title" = "Rename Task";
+"tasks.title_placeholder" = "Task title";
 "tasks.delete" = "Delete Task";
 "tasks.delete_confirm_title" = "Delete Task?";
 "tasks.delete_confirm_message" = "This action cannot be undone.";

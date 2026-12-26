@@ -6,7 +6,6 @@ struct TaskInspectorView: View {
     @Bindable var store: AppStore
     let task: VikunjaTask
 
-    @State private var titleDraft: String
     @State private var descriptionDraft: String
     @State private var dueDateDraft: Date
     @State private var dueDateCommitTask: Task<Void, Never>?
@@ -20,12 +19,13 @@ struct TaskInspectorView: View {
     @State private var showLinkSheet: Bool = false
     @State private var linkSearchQuery: String = ""
     @State private var selectedRelationKind: RelationKind = .related
+    @State private var showRenameSheet: Bool = false
+    @State private var isTitleHovered: Bool = false
     @State private var showDeleteConfirmation: Bool = false
 
     init(store: AppStore, task: VikunjaTask) {
         self.store = store
         self.task = task
-        self._titleDraft = State(initialValue: task.title)
         self._descriptionDraft = State(initialValue: task.description)
         self._dueDateDraft = State(initialValue: task.dueDate ?? Date())
     }
@@ -55,9 +55,6 @@ struct TaskInspectorView: View {
             }
         }
         .ignoresSafeArea(.container, edges: .top)
-        .onChange(of: task.title) { _, newValue in
-            titleDraft = newValue
-        }
         .onChange(of: task.dueDate) { _, newValue in
             if let newValue {
                 dueDateDraft = newValue
@@ -70,6 +67,9 @@ struct TaskInspectorView: View {
         }
         .onDisappear {
             flushPendingDueDateIfNeeded()
+        }
+        .sheet(isPresented: $showRenameSheet) {
+            RenameTaskSheet(store: store, task: task)
         }
         .alert(L10n.string("tasks.delete_confirm_title"), isPresented: $showDeleteConfirmation) {
             Button(L10n.string("common.delete"), role: .destructive) {
@@ -89,12 +89,32 @@ struct TaskInspectorView: View {
                 Task { await store.toggleTaskDone(task) }
             }
 
-            TextField("", text: $titleDraft, axis: .vertical)
+            Text(task.title)
                 .font(.title3.weight(.semibold))
-                .textFieldStyle(.plain)
-                .onSubmit {
-                    commitTitle()
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 6)
+                .padding(.vertical, 2)
+                .background(
+                    isTitleHovered ? Color.secondary.opacity(0.12) : Color.clear,
+                    in: RoundedRectangle(cornerRadius: 6)
+                )
+                .contentShape(Rectangle())
+                .onHover { isTitleHovered = $0 }
+                .onTapGesture {
+                    showRenameSheet = true
                 }
+                .help(L10n.string("tasks.rename"))
+
+            Button {
+                showRenameSheet = true
+            } label: {
+                Image(systemName: "pencil")
+                    .foregroundStyle(.secondary)
+                    .font(.body)
+            }
+            .buttonStyle(.plain)
+            .help(L10n.string("tasks.rename"))
 
             Button {
                 Task { await store.toggleTaskFavorite(task) }
@@ -591,17 +611,6 @@ struct TaskInspectorView: View {
         let appStore = store
         Task {
             await appStore.updateTaskDetails(taskId: targetTaskId, dueDate: .value(updated))
-        }
-    }
-
-    private func commitTitle() {
-        let trimmed = titleDraft.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, trimmed != task.title else {
-            titleDraft = task.title
-            return
-        }
-        Task {
-            await store.updateTaskDetails(taskId: task.id, title: .value(trimmed))
         }
     }
 }

@@ -159,6 +159,33 @@ struct VikunjaAPIClientTests {
         #expect(task.title == "IMX Stake")
     }
 
+    @Test("Encodes only title when renaming a task via v2 merge-patch")
+    func renameTaskSendsTitleOnlyPatch() async throws {
+        let transport = MockTransport { request in
+            let path = request.url!.path
+            if path == "/api/v2/tasks/55" && request.httpMethod == "PATCH" {
+                #expect(request.value(forHTTPHeaderField: "Content-Type") == "application/merge-patch+json")
+                let bodyObj = try JSONSerialization.jsonObject(with: request.httpBody ?? Data()) as? [String: Any]
+                #expect(bodyObj?.count == 1)
+                #expect(bodyObj?["title"] as? String == "Renamed Task")
+                return .init(statusCode: 200, headers: [:], body: Data(#"{"id":55,"title":"Renamed Task","project_id":3}"#.utf8))
+            }
+            return .init(statusCode: 404, headers: [:], body: Data())
+        }
+
+        let client = VikunjaAPIClient(
+            baseURL: URL(string: "https://vikunja.example.com/")!,
+            apiToken: "tk_123",
+            transport: transport
+        )
+
+        let renamed = try await client.updateTask(
+            id: 55,
+            payload: TaskUpdatePayload(title: .value("Renamed Task"))
+        )
+        #expect(renamed.title == "Renamed Task")
+    }
+
     @Test("Evaluates saved filter via pseudo-project view tasks and maps HTTP 401 errors")
     func savedFilterAndErrorMapping() async throws {
         let singleSortJson = #"{"id":9,"title":"Legacy Filter","filters":{"filter":"done = false","sort_by":"due_date","order_by":"asc"}}"#

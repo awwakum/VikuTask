@@ -48,6 +48,9 @@
 "tasks.move_to_project" = "Перенести в проект";
 "tasks.mark_done" = "Отметить выполненной";
 "tasks.mark_undone" = "Вернуть в работу";
+"tasks.rename" = "Переименовать задачу";
+"tasks.rename_title" = "Переименовать задачу";
+"tasks.title_placeholder" = "Название задачи";
 "tasks.delete" = "Удалить задачу";
 "tasks.delete_confirm_title" = "Удалить задачу?";
 "tasks.delete_confirm_message" = "Это действие нельзя отменить.";

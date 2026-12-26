@@ -7,6 +7,7 @@ struct TaskListView: View {
     @State private var quickTitle: String = ""
     @State private var quickDuePreset: QuickDuePreset = .none
     @State private var quickPriority: Int = 0
+    @State private var taskToRename: VikunjaTask?
     @State private var taskToDelete: VikunjaTask?
 
     @FocusState private var focusedField: FocusTarget?
@@ -31,6 +32,9 @@ struct TaskListView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: .vikunjaFocusSearch)) { _ in
             focusedField = .search
+        }
+        .sheet(item: $taskToRename) { task in
+            RenameTaskSheet(store: store, task: task)
         }
         .alert(
             L10n.string("tasks.delete_confirm_title"),
@@ -161,6 +165,9 @@ struct TaskListView: View {
                     }
                     Button(L10n.string("smart.favorites")) {
                         Task { await store.toggleTaskFavorite(task) }
+                    }
+                    Button(L10n.string("tasks.rename")) {
+                        taskToRename = task
                     }
                     Menu(L10n.string("tasks.move_to_project")) {
                         ForEach(store.flattenedProjects) { option in
