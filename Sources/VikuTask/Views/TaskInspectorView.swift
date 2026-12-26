@@ -32,11 +32,6 @@ struct TaskInspectorView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            headerRow
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-                .padding(.bottom, 10)
-                .frame(minHeight: 52)
             Divider()
 
             ScrollView {
@@ -54,7 +49,21 @@ struct TaskInspectorView: View {
                 .padding(20)
             }
         }
-        .ignoresSafeArea(.container, edges: .top)
+        .toolbar {
+            ToolbarItem(placement: .primaryAction) {
+                headerLeading
+            }
+            .hideSharedBackgroundIfAvailable()
+
+            if #available(macOS 26.0, *) {
+                ToolbarSpacer(.flexible)
+            }
+
+            ToolbarItemGroup(placement: .primaryAction) {
+                headerActions
+            }
+            .hideSharedBackgroundIfAvailable()
+        }
         .onChange(of: task.dueDate) { _, newValue in
             if let newValue {
                 dueDateDraft = newValue
@@ -83,57 +92,56 @@ struct TaskInspectorView: View {
 
     // MARK: - Header
 
-    private var headerRow: some View {
-        HStack(alignment: .center, spacing: 10) {
+    private var headerLeading: some View {
+        HStack(spacing: 10) {
             TaskCheckboxButton(isDone: task.done, priority: task.priority) {
                 Task { await store.toggleTaskDone(task) }
             }
 
-            Text(task.title)
-                .font(.title3.weight(.semibold))
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 6)
-                .padding(.vertical, 2)
-                .background(
-                    isTitleHovered ? Color.secondary.opacity(0.12) : Color.clear,
-                    in: RoundedRectangle(cornerRadius: 6)
-                )
-                .contentShape(Rectangle())
-                .onHover { isTitleHovered = $0 }
-                .onTapGesture {
-                    showRenameSheet = true
-                }
-                .help(L10n.string("tasks.rename"))
-
             Button {
                 showRenameSheet = true
             } label: {
-                Image(systemName: "pencil")
-                    .foregroundStyle(.secondary)
-                    .font(.body)
+                Text(task.title)
+                    .font(.title3.weight(.semibold))
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .padding(.horizontal, 6)
+                    .padding(.vertical, 2)
+                    .background(
+                        isTitleHovered ? Color.secondary.opacity(0.12) : Color.clear,
+                        in: RoundedRectangle(cornerRadius: 6)
+                    )
             }
             .buttonStyle(.plain)
+            .onHover { isTitleHovered = $0 }
             .help(L10n.string("tasks.rename"))
-
-            Button {
-                Task { await store.toggleTaskFavorite(task) }
-            } label: {
-                Image(systemName: task.isFavorite ? "star.fill" : "star")
-                    .foregroundStyle(task.isFavorite ? .yellow : .secondary)
-                    .font(.title3)
-            }
-            .buttonStyle(.plain)
-
-            Button(role: .destructive) {
-                showDeleteConfirmation = true
-            } label: {
-                Image(systemName: "trash")
-                    .foregroundStyle(.secondary)
-                    .font(.title3)
-            }
-            .buttonStyle(.plain)
         }
+        .padding(.leading, 8)
+    }
+
+    @ViewBuilder
+    private var headerActions: some View {
+        Button {
+            showRenameSheet = true
+        } label: {
+            Image(systemName: "pencil")
+        }
+        .help(L10n.string("tasks.rename"))
+
+        Button {
+            Task { await store.toggleTaskFavorite(task) }
+        } label: {
+            Image(systemName: task.isFavorite ? "star.fill" : "star")
+                .foregroundStyle(task.isFavorite ? .yellow : .secondary)
+        }
+        .help(L10n.string("smart.favorites"))
+
+        Button(role: .destructive) {
+            showDeleteConfirmation = true
+        } label: {
+            Image(systemName: "trash")
+        }
+        .help(L10n.string("tasks.delete"))
     }
 
     // MARK: - Core Metadata

@@ -19,14 +19,24 @@ struct TaskListView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            Divider()
+            if let error = store.errorBannerMessage {
+                ErrorBannerView(message: error) {
+                    store.errorBannerMessage = nil
+                }
+            }
             quickAddBar
             Divider()
             filterControlsBar
             Divider()
             listContent
         }
-        .navigationTitle(VikunjaStyle.sectionTitle(for: store))
-        .navigationSubtitle(L10n.taskCountSubtitle(store.displayedTasks.count))
+        .toolbar {
+            ToolbarItem(placement: .navigation) {
+                sectionHeader
+            }
+            .hideSharedBackgroundIfAvailable()
+        }
         .onReceive(NotificationCenter.default.publisher(for: .vikunjaFocusNewTask)) { _ in
             focusedField = .quickAdd
         }
@@ -51,6 +61,19 @@ struct TaskListView: View {
         } message: { _ in
             Text(L10n.string("tasks.delete_confirm_message"))
         }
+    }
+
+    private var sectionHeader: some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(VikunjaStyle.sectionTitle(for: store))
+                .font(.headline.weight(.semibold))
+                .lineLimit(1)
+            Text(L10n.taskCountSubtitle(store.displayedTasks.count))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+        }
+        .padding(.horizontal, 6)
     }
 
     private var quickAddBar: some View {

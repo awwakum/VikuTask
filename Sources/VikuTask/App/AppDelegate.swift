@@ -62,6 +62,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegat
         if let candidate {
             mainWindow = candidate
             candidate.delegate = self
+            candidate.titleVisibility = .hidden
             candidate.titlebarAppearsTransparent = true
             candidate.titlebarSeparatorStyle = .none
         }
